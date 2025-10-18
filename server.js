@@ -51,7 +51,7 @@ app.post("/", (req, res) => {
 
     // Send request to ESP32 via ngrok or direct IP
     const fetch = require("node-fetch");
-    fetch(`http://YOUR_ESP32_IP/${powerState.toLowerCase()}`);
+    fetch(`https://cb705f64fb32.ngrok-free.app/${powerState.toLowerCase()}`);
 
     res.json({
       context: { properties: [{ namespace: "Alexa.PowerController", name: "powerState", value: powerState, timeOfSample: new Date().toISOString(), uncertaintyInMilliseconds: 500 }] },
